@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work Space</title>
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+  <body>
+    <div id="app" class="app-root" aria-live="polite">
+      <div class="state-screen">
+        <div class="empty-state">
+          <p class="state-desc">正在加载 Work Space…</p>
+        </div>
+      </div>
+    </div>
+    <div id="file-popover" class="file-action-popover" role="menu" hidden></div>
+    <div id="toast" class="status-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./panel-app.ts"></script>
+  </body>
+</html>

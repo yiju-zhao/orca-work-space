@@ -1,0 +1,91 @@
+{
+  "manifestVersion": 2,
+  "id": "group-workspace",
+  "name": "Work Space",
+  "version": "0.3.0",
+  "description": "Sidebar hub for files and URLs mentioned across your conversations, with topic/session grouping, color-coded session tags, and local or paired-SSH access.",
+  "license": "MIT",
+  "author": {
+    "name": "yiju-zhao",
+    "url": "https://github.com/yiju-zhao"
+  },
+  "repository": "https://github.com/yiju-zhao/orca-work-space",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "work-space",
+        "title": "Work Space",
+        "icon": "folder",
+        "entry": "src/panel.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "remoteHostSshMap",
+        "title": "Remote Host SSH Mapping",
+        "description": "Map Orca remote hostId (e.g. runtime:... or ssh:...) or environment/workspace name (e.g. mac-mini) to an SSH config alias. Supports key=alias lines (exact, prefix, or * fallback) or a JSON object.",
+        "type": "string",
+        "multiline": true,
+        "default": "",
+        "placeholder": "mac-mini=mac-mini"
+      },
+      {
+        "key": "maxSessionsToScan",
+        "title": "Max Recent Sessions to Scan",
+        "description": "Maximum number of recent conversation sessions to aggregate per workspace.",
+        "type": "integer",
+        "default": 15,
+        "minimum": 1,
+        "maximum": 50
+      },
+      {
+        "key": "defaultGroupMode",
+        "title": "Default file grouping",
+        "description": "How conversation-mentioned files are grouped in the Work Space list.",
+        "type": "string",
+        "enum": [
+          "time",
+          "topic",
+          "session"
+        ],
+        "enumLabels": [
+          "按时间",
+          "按主题",
+          "按对话"
+        ],
+        "default": "time"
+      },
+      {
+        "key": "showMissingFiles",
+        "title": "Show missing / deleted files",
+        "description": "Include historical mentioned file paths that no longer exist on the current host. Disabled by default so only real existing files are shown.",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}
