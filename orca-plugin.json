@@ -2,14 +2,26 @@
   "manifestVersion": 2,
   "id": "group-workspace",
   "name": "Work Space",
-  "version": "0.3.0",
-  "description": "Sidebar hub for files and URLs mentioned across your conversations, with topic/session grouping, color-coded session tags, and local or paired-SSH access.",
+  "version": "0.3.1",
+  "description": "Aggregate files and URLs mentioned across your Orca chats in one sidebar. Filter by color-coded session tags, group by time, topic, or session, and open locally or over paired SSH.",
   "license": "MIT",
   "author": {
     "name": "yiju-zhao",
     "url": "https://github.com/yiju-zhao"
   },
   "repository": "https://github.com/yiju-zhao/orca-work-space",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Work Space sidebar showing chat-mentioned files and URLs with color-coded session tags and a file action popover (fictional sample data)."
+  },
+  "screenshots": [
+    {
+      "path": "assets/preview.png",
+      "alt": "Light and dark Work Space sidebars with topic grouping, session tag filtering, and file and URL action popovers (fictional sample data).",
+      "caption": "Light & dark Orca-native themes with topic grouping, session tags, and action popovers (fictional sample data)."
+    }
+  ],
   "engines": {
     "orca": ">=1.4.291"
   },
